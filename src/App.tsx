@@ -13,13 +13,48 @@ import { AboutView } from './components/AboutView';
 import { LearnView } from './components/LearnView';
 import { AIUpdatesView } from './components/AIUpdatesView';
 import { PrivacyView } from './components/PrivacyView';
-import { VideoPlayerModal } from './components/VideoPlayerModal';
-import { SchoolWorkshopModal } from './components/SchoolWorkshopModal';
-import { DownloadAppModal } from './components/DownloadAppModal';
-import { ReadStoryModal } from './components/ReadStoryModal';
-import { Chatbot } from './components/Chatbot';
+import type { VideoPlayerModal } from './components/VideoPlayerModal';
+import type { SchoolWorkshopModal } from './components/SchoolWorkshopModal';
+import type { DownloadAppModal } from './components/DownloadAppModal';
+import type { ReadStoryModal } from './components/ReadStoryModal';
+import type { Chatbot } from './components/Chatbot';
 import { PATHS, applySeo, tabFromPath } from './routes';
 import { useScrollReveal } from './components/ui';
+
+type Widgets = {
+  VideoPlayerModal: typeof VideoPlayerModal;
+  SchoolWorkshopModal: typeof SchoolWorkshopModal;
+  DownloadAppModal: typeof DownloadAppModal;
+  ReadStoryModal: typeof ReadStoryModal;
+  Chatbot: typeof Chatbot;
+};
+
+/**
+ * Closed/empty by default on every route (each returns null, or no content, until opened). Importing
+ * them only inside a post-hydration effect keeps them out of the main bundle without touching SSR:
+ * `null` is what both the server and the client's first (pre-effect) render produce, so there is
+ * nothing for hydration to mismatch — React.lazy+Suspense was tried here first but doesn't mix safely
+ * with this app's synchronous renderToString/hydrateRoot SSR (hydration mismatch, error #419).
+ */
+const useDeferredWidgets = () => {
+  const [widgets, setWidgets] = useState<Widgets | null>(null);
+  useEffect(() => {
+    Promise.all([
+      import('./components/VideoPlayerModal'),
+      import('./components/SchoolWorkshopModal'),
+      import('./components/DownloadAppModal'),
+      import('./components/ReadStoryModal'),
+      import('./components/Chatbot'),
+    ]).then(([v, s, d, r, c]) => setWidgets({
+      VideoPlayerModal: v.VideoPlayerModal,
+      SchoolWorkshopModal: s.SchoolWorkshopModal,
+      DownloadAppModal: d.DownloadAppModal,
+      ReadStoryModal: r.ReadStoryModal,
+      Chatbot: c.Chatbot,
+    }));
+  }, []);
+  return widgets;
+};
 
 export default function App({ path }: { path?: string }) {
   // `path` is passed during prerender; in the browser the URL decides
@@ -28,6 +63,7 @@ export default function App({ path }: { path?: string }) {
   const [isWorkshopModalOpen, setIsWorkshopModalOpen] = useState(false);
   const [isDownloadAppOpen, setIsDownloadAppOpen] = useState(false);
   const [isReadStoryOpen, setIsReadStoryOpen] = useState(false);
+  const widgets = useDeferredWidgets();
 
   useEffect(() => {
     // old #about style links → real routes
@@ -90,30 +126,34 @@ export default function App({ path }: { path?: string }) {
       {/* Footer */}
       <Footer onNavigate={goTo} />
 
-      {/* Modals */}
-      <VideoPlayerModal
-        video={selectedVideo}
-        onClose={() => setSelectedVideo(null)}
-        onSelectVideo={(v) => setSelectedVideo(v)}
-        allVideos={VIDEOS}
-      />
+      {/* Modals + chat widget: code-split, mounted only after hydration */}
+      {widgets && (
+        <>
+          <widgets.VideoPlayerModal
+            video={selectedVideo}
+            onClose={() => setSelectedVideo(null)}
+            onSelectVideo={(v) => setSelectedVideo(v)}
+            allVideos={VIDEOS}
+          />
 
-      <SchoolWorkshopModal
-        isOpen={isWorkshopModalOpen}
-        onClose={() => setIsWorkshopModalOpen(false)}
-      />
+          <widgets.SchoolWorkshopModal
+            isOpen={isWorkshopModalOpen}
+            onClose={() => setIsWorkshopModalOpen(false)}
+          />
 
-      <Chatbot />
+          <widgets.Chatbot />
 
-      <DownloadAppModal
-        isOpen={isDownloadAppOpen}
-        onClose={() => setIsDownloadAppOpen(false)}
-      />
+          <widgets.DownloadAppModal
+            isOpen={isDownloadAppOpen}
+            onClose={() => setIsDownloadAppOpen(false)}
+          />
 
-      <ReadStoryModal
-        isOpen={isReadStoryOpen}
-        onClose={() => setIsReadStoryOpen(false)}
-      />
+          <widgets.ReadStoryModal
+            isOpen={isReadStoryOpen}
+            onClose={() => setIsReadStoryOpen(false)}
+          />
+        </>
+      )}
     </div>
   );
 }
