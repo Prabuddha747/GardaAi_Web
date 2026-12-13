@@ -234,7 +234,6 @@ export const HomeView: React.FC = () => {
         <div className="wrap">
           <div className="h-wrap">
             <div className="h-top">
-              <div className="h-badge rv"><span className="pill pill-teal"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15l-1.9-4.1L5.5 9l4.6-1.4L12 3z" /></svg>India's AI Learning Platform for Everyone</span></div>
               <h1 className="h1 rv d1">Learn <span style={{ color: '#0E9F9A' }}>AI.</span><br />Think Better.<br />Build <span style={{ color: '#FF8000' }}>Faster.</span></h1>
             </div>
             <div className="h-vis rv d2">
