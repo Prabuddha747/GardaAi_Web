@@ -254,8 +254,9 @@ p{line-height:1.78;font-size:.98rem;color:var(--body)}
 .app-dl{align-self:flex-start;margin-top:.6rem;background:linear-gradient(180deg,#FFAB23,#FF8000);color:#fff;box-shadow:0 12px 26px rgba(255,128,0,.28)}
 .app-dl:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(255,128,0,.38)}
 .app-phone{display:flex;justify-content:center}
-.app-phone img{width:230px;border-radius:26px;border:6px solid #0B1F24;box-shadow:0 26px 60px rgba(11,31,36,.22);display:block}
-@media(max-width:768px){.app-cta{grid-template-columns:1fr;gap:2.5rem}.app-phone{order:-1}.app-phone img{width:200px}}
+.phone-cf{position:relative;height:clamp(340px,42vw,460px);width:100%;touch-action:pan-y}
+.phone-cf-card{position:absolute;left:50%;top:0;width:clamp(170px,19vw,230px);border-radius:26px;border:6px solid #0B1F24;box-shadow:0 26px 60px rgba(11,31,36,.22);display:block;transition:transform .5s ease,opacity .5s ease}
+@media(max-width:768px){.app-cta{grid-template-columns:1fr;gap:2.5rem}.app-phone{order:-1}}
 
 /* ── ADDED: ROADMAP ─────────────────────────────── */
 

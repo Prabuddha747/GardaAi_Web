@@ -7,6 +7,9 @@ export const ASSETS = {
   shopkeeperPhone: '/images/indian_shopkeeper_phone_1790257563176.jpg',
   studentLaptop: '/images/indian_student_laptop_1790257581252.jpg',
   videoInstructor: '/images/gardaai_youtube_instructor_1790257596078.jpg',
+  iitPatnaWorkshop: '/images/iitp/about_iit_patna_workshop.jpg',
+  iitPatnaGroup: '/images/iitp/iit_patna_group.jpg',
+  iitPatnaGenerativeAI: '/images/iitp/iit_patna_generative_ai.jpg',
 };
 
 export const IMG = {

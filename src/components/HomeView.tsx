@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { videoSrc } from '../data/videos';
 import '../home/home.css';
 
@@ -110,12 +110,76 @@ const contacts = [
 
 const Star5 = () => <div className="te-stars">{'★★★★★'.split('').map((s, i) => <span key={i} className="star">{s}</span>)}</div>;
 
+const APP_SCREENS = ['/images/phone-app.jpeg', '/images/phone-app-2.jpeg', '/images/phone-app-3.jpeg', '/images/phone-app-4.jpeg'];
+
+/** Cycles through app screenshots with a brief fade, same <img> element so frame/border styling is untouched. */
+const useRotatingScreenshot = (srcs: string[], intervalMs = 3200) => {
+  const [i, setI] = useState(0);
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const id = setInterval(() => {
+      setVisible(false);
+      setTimeout(() => { setI((n) => (n + 1) % srcs.length); setVisible(true); }, 300);
+    }, intervalMs);
+    return () => clearInterval(id);
+  }, [srcs, intervalMs]);
+  return { src: srcs[i], style: { transition: 'opacity .3s ease', opacity: visible ? 1 : 0 } };
+};
+
+/** Mobile-only 3D coverflow of app screenshots — same circular-offset/drag technique as the About page carousels, so it loops infinitely either direction. */
+const PhoneCoverflow: React.FC = () => {
+  const [active, setActive] = useState(0);
+  const dragStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const id = setInterval(() => setActive((n) => (n + 1) % APP_SCREENS.length), 3200);
+    return () => clearInterval(id);
+  }, []);
+
+  const go = (i: number) => setActive((i + APP_SCREENS.length) % APP_SCREENS.length);
+  const onPointerUp = (endX: number) => {
+    if (dragStartX.current === null) return;
+    const dx = endX - dragStartX.current;
+    if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+    dragStartX.current = null;
+  };
+
+  return (
+    <div className="phone-cf" style={{ perspective: 1000 }} onPointerDown={(e) => (dragStartX.current = e.clientX)} onPointerUp={(e) => onPointerUp(e.clientX)}>
+      {APP_SCREENS.map((src, i) => {
+        const n = APP_SCREENS.length;
+        let offset = i - active;
+        if (offset > n / 2) offset -= n;
+        if (offset < -n / 2) offset += n;
+        if (Math.abs(offset) > 1) return null;
+        const isActive = offset === 0;
+        return (
+          <img
+            key={src}
+            src={src}
+            alt="GardaAI app screen"
+            className="phone-cf-card"
+            style={{
+              transform: `translateX(-50%) translateX(${offset * 120}px) scale(${isActive ? 1 : 0.8}) rotateY(${offset * -22}deg)`,
+              zIndex: 10 - Math.abs(offset),
+              opacity: Math.abs(offset) > 1 ? 0 : 1,
+              cursor: isActive ? 'default' : 'pointer',
+            }}
+            onClick={() => !isActive && go(i)}
+          />
+        );
+      })}
+    </div>
+  );
+};
+
 export const HomeView: React.FC = () => {
   const [video, setVideo] = useState(false);
   const [faq, setFaq] = useState(-1);
   const [toast, setToast] = useState<'' | 'ok' | 'err'>('');
   const [sending, setSending] = useState(false);
   const [showFloat, setShowFloat] = useState({ wa: false, side: false });
+  const appShot = useRotatingScreenshot(APP_SCREENS);
 
   useEffect(() => {
     // reveal on scroll
@@ -173,7 +237,7 @@ export const HomeView: React.FC = () => {
             </div>
             <div className="h-vis rv d2">
               <div className="h-photo"><img src="/images/hero-session.jpg" alt="GardaAI live learning session" fetchPriority="high" /></div>
-              <div className="h-phone"><img src="/images/phone-app.jpeg" alt="GardaAI app screen" /></div>
+              <div className="h-phone"><img src={appShot.src} alt="GardaAI app screen" style={appShot.style} /></div>
               <div className="h-fcard fc-2"><div className="fc-ic" style={{ background: 'linear-gradient(180deg, #F16200, #FFA143)' }}><svg width="20" height="20" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round"><path d="M13 15v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1" /><circle cx="7.5" cy="6" r="3" /><path d="M18 15v-1a3 3 0 0 0-2.2-2.9M13 3.1A3 3 0 0 1 13 9" /></svg></div><div><strong style={{ color: '#fff' }}>Hinglish Learning</strong><span style={{ color: 'rgba(255,255,255,.85)' }}>Simple language, deeper understanding</span></div></div>
             </div>
             <div className="h-bot">
@@ -250,18 +314,18 @@ export const HomeView: React.FC = () => {
           <Head pill="100% Free" title={<>Everything Free<br />Inside the GardaAI App</>} sub="Ek hi app me sab kuch — free prompts, AI news aur free learning videos. Aaj hi download karo, koi payment nahi." w={620} />
           <div className="app-cta">
             <div className="app-info rvl">
+              <a href={PLAY} target="_blank" rel="noopener" className="btn btn-lg app-dl">
+                <svg width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{DL}</svg>
+                Download GardaAI App
+              </a>
               {appFeats.map(([t, d, ic]) => (
                 <div className="app-feat" key={t}>
                   <div className="af-ic"><svg width="22" height="22" {...S}>{ic}</svg></div>
                   <div><strong>{t}</strong><span>{d}</span></div>
                 </div>
               ))}
-              <a href={PLAY} target="_blank" rel="noopener" className="btn btn-lg app-dl">
-                <svg width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{DL}</svg>
-                Download GardaAI App
-              </a>
             </div>
-            <div className="app-phone rvr"><img src="/images/phone-app.jpeg" alt="GardaAI app screen" loading="lazy" /></div>
+            <div className="app-phone rvr"><PhoneCoverflow /></div>
           </div>
         </div>
       </section>

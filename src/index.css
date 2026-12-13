@@ -219,6 +219,27 @@ li.sr { transform: translateX(-18px); }
 /* handwritten notes keep their inline rotation, so they only fade + unblur */
 .font-handwritten.sr { filter: blur(6px); transition: opacity .9s ease-out, filter .9s ease-out; }
 .sr.sr-in { filter: none; }
+
+@media (prefers-reduced-motion: reduce) { .coverflow-card { transition: none !important; } }
+
+/* photo mount: two stacked plain borders (dark underside + pale fibre, same tones as TornPaperEdge)
+   give color + depth around the photo, as a normal rounded border — no torn/jagged edge. */
+.torn-frame {
+  border-radius: 10px;
+  background: #c9bc9f;
+  padding: 7px;
+  box-shadow: 0 12px 20px rgba(40, 30, 15, 0.32);
+}
+.torn-frame-inner {
+  border-radius: 6px;
+  background: #f8f3e6;
+  padding: 4px;
+}
+
+/* hand-drawn arrow "draws" itself in once it scrolls into view */
+.arrow-draw.sr path { stroke-dasharray: 100; stroke-dashoffset: 100; }
+.arrow-draw.sr.sr-in path { stroke-dashoffset: 0; transition: opacity .3s ease-out, stroke-dashoffset 1s ease-out .2s; }
+@media (prefers-reduced-motion: reduce) { .arrow-draw.sr path { stroke-dashoffset: 0; } }
 .typing-caret { display: inline-block; width: .06em; height: .85em; margin-left: .04em; background: currentColor; vertical-align: -0.05em; animation: caret .6s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 .grid-bg { background-image: linear-gradient(rgba(140,220,235,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(140,220,235,.09) 1px, transparent 1px); background-size: 36px 36px; }

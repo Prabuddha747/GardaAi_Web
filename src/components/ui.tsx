@@ -71,8 +71,9 @@ export const Photo: React.FC<{
   rot?: number;
   className?: string;
   alt?: string;
+  fit?: 'cover' | 'contain';
   children?: React.ReactNode;
-}> = ({ src, pos = 'center', scale = 1, gray, rot = 0, className = '', alt = '', children }) => (
+}> = ({ src, pos = 'center', scale = 1, gray, rot = 0, className = '', alt = '', fit = 'cover', children }) => (
   <div
     className={`relative overflow-hidden bg-[#d9d2c1] shadow-[0_3px_10px_rgba(35,25,15,0.25)] ${className}`}
     style={{ transform: rot ? `rotate(${rot}deg)` : undefined }}
@@ -81,7 +82,7 @@ export const Photo: React.FC<{
       src={src}
       alt={alt}
       loading="lazy"
-      className={`w-full h-full object-cover ${gray ? 'ink-photo' : ''}`}
+      className={`w-full h-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} ${gray ? 'ink-photo' : ''}`}
       style={{ objectPosition: pos, transform: `scale(${scale})`, transformOrigin: pos }}
     />
     {children}
