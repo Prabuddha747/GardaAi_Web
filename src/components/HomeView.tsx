@@ -158,6 +158,8 @@ const PhoneCoverflow: React.FC = () => {
             key={src}
             src={src}
             alt="GardaAI app screen"
+            width={189}
+            height={400}
             className="phone-cf-card"
             style={{
               transform: `translateX(-50%) translateX(${offset * 120}px) scale(${isActive ? 1 : 0.8}) rotateY(${offset * -22}deg)`,
@@ -237,7 +239,7 @@ export const HomeView: React.FC = () => {
             </div>
             <div className="h-vis rv d2">
               <div className="h-photo"><img src="/images/hero-session.jpg" alt="GardaAI live learning session" fetchPriority="high" /></div>
-              <div className="h-phone"><img src={appShot.src} alt="GardaAI app screen" style={appShot.style} /></div>
+              <div className="h-phone"><img src={appShot.src} alt="GardaAI app screen" width={756} height={1600} style={appShot.style} /></div>
               <div className="h-fcard fc-2"><div className="fc-ic" style={{ background: 'linear-gradient(180deg, #F16200, #FFA143)' }}><svg width="20" height="20" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round"><path d="M13 15v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1" /><circle cx="7.5" cy="6" r="3" /><path d="M18 15v-1a3 3 0 0 0-2.2-2.9M13 3.1A3 3 0 0 1 13 9" /></svg></div><div><strong style={{ color: '#fff' }}>Hinglish Learning</strong><span style={{ color: 'rgba(255,255,255,.85)' }}>Simple language, deeper understanding</span></div></div>
             </div>
             <div className="h-bot">
@@ -368,7 +370,7 @@ export const HomeView: React.FC = () => {
               </div>
               <div style={{ marginTop: '1.8rem', padding: '1.4rem', background: 'var(--surf2)', borderRadius: 'var(--r)', border: '1px solid var(--bdr)', textAlign: 'center' }}>
                 <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '.8rem' }}>
-                  <img src="/images/logo.png" alt="GardaAI Academy" loading="lazy" style={{ height: 52, width: 'auto', borderRadius: 10 }} />
+                  <img src="/images/logo.png" alt="GardaAI Academy" loading="lazy" width={52} height={52} style={{ height: 52, width: 'auto', borderRadius: 10 }} />
                 </div>
                 <div style={{ fontFamily: "'Syne',sans-serif", fontWeight: 800, color: 'var(--ink)', fontSize: '1rem', marginBottom: '.3rem' }}>GardaAI Academy</div>
                 <div style={{ fontSize: '.82rem', color: 'var(--muted)' }}>India's AI Hinglish Learning Platform for Everyone — Est. 2026</div>

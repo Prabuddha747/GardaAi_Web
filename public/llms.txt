@@ -1,0 +1,18 @@
+# GardaAI Academy
+
+> GardaAI Academy teaches practical AI in simple Hinglish — free videos, live courses and school workshops across Bihar, India. 5,000+ learners, 35+ partner schools.
+
+GardaAI Academy brings AI education to students, teachers, business owners, professionals and job seekers who are more comfortable learning in Hindi-English (Hinglish) than in pure English or technical jargon. Content is hands-on: simple concepts, live demonstrations, and practice, not theory.
+
+## Pages
+
+- [Home](https://gardaai.in/): overview, learner stats, testimonials, the GardaAI app.
+- [About](https://gardaai.in/about): the workshop origin story, teaching method, and team.
+- [Learn](https://gardaai.in/learn): free Hinglish AI tutorial videos.
+- [AI Updates](https://gardaai.in/ai-updates): daily AI news summarized in simple Hinglish.
+
+## Contact
+
+- Email: academy@gardaai.in
+- WhatsApp: +91 76328 21374
+- Location: Bihar, India

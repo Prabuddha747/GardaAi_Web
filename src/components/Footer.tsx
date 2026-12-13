@@ -25,7 +25,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
-              <img src={IMG.logo} alt="" className="w-11 h-11 rounded-lg object-contain" />
+              <img src={IMG.logo} alt="GardaAI Academy" width={44} height={44} className="w-11 h-11 rounded-lg object-contain" />
               <span className="flex flex-col leading-none">
                 <span className="text-xl font-extrabold">Garda<span className="text-[#2dd4e0]">AI</span> Academy</span>
                 <span className="mt-1.5 text-[11px] font-semibold tracking-wide bg-gradient-to-r from-[#2dd4e0] to-[#ff8a1a] bg-clip-text text-transparent">Rooted in Bihar. Built for Bharat.</span>

@@ -5,7 +5,7 @@ export const PATHS: Record<ActiveTab, string> = { home: '/', about: '/about', le
 
 export const SEO: Record<ActiveTab, { title: string; description: string }> = {
   home: {
-    title: 'GardaAI Academy — Learn AI in Hinglish | AI Courses & Workshops in Bihar',
+    title: 'GardaAI Academy — Learn AI in Hinglish, AI Courses in Bihar',
     description: 'GardaAI Academy teaches practical AI in simple Hinglish — free videos, live courses and school workshops across Bihar. 5,000+ learners, 35+ partner schools.',
   },
   about: {
