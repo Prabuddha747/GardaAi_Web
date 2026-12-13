@@ -5,10 +5,13 @@ import type { VideoItem } from '../types';
  * Override any slot in .env / Vercel env vars with VITE_VIDEO_<SLOT>=<YouTube link | YouTube id | any embed URL>.
  * Learn slots also take VITE_VIDEO_LEARN_<N>_TITLE. Empty LEARN slots are simply not shown.
  */
-const BUNNY = (id: string) => `https://iframe.mediadelivery.net/embed/699907/${id}?autoplay=false`;
+// preload defaults to false: these are embedded directly in the page (not behind a click), so without
+// it Bunny's player buffers the full HLS stream for every one on load — 3 testimonial videos alone was
+// ~40MB of unwatched video on the Home page. HOME_1 opts back in since it only mounts when its modal opens.
+const BUNNY = (id: string, preload = false) => `https://iframe.mediadelivery.net/embed/699907/${id}?autoplay=false&preload=${preload}`;
 
 const DEFAULTS: Record<string, string> = {
-  HOME_1: BUNNY('cb2c9774-3256-4823-a0d7-3d9c158817cf') + '&preload=true', // hero "Why You Choose GardaAI?" popup
+  HOME_1: BUNNY('cb2c9774-3256-4823-a0d7-3d9c158817cf', true), // hero "Why You Choose GardaAI?" popup
   HOME_2: BUNNY('1ed64545-e6e9-42e7-9218-3ef8b7aff0e8'), // video stories: Rohit Sharma
   HOME_3: BUNNY('e4cc0f55-c04d-4ec1-bf9e-ccb162047ee1'), // video stories: Vishnu Kumar
   HOME_4: BUNNY('96d2c7b0-4093-4dc5-a155-ce8ca60c7b99'), // video stories: Nayana Uchil
