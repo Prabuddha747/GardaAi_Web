@@ -15,6 +15,30 @@ const Wa = ({ size, fill = 'white' }: { size: number; fill?: string }) => (
   </svg>
 );
 
+// Bunny's control bar hides its play/pause icon when the iframe itself renders under ~400px wide.
+// Our card width varies (375px phone, 960px 3-col grid, etc) and is often below that. Render the
+// iframe at a fixed width that's always safely above the breakpoint, then CSS-scale it to fill
+// whatever the actual card width is, so Bunny always sees "wide" regardless of layout.
+const VT_BASE = 420;
+const VtVid = ({ src, title }: { src: string; title: string }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / VT_BASE));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div className="vt-vid" ref={ref}>
+      <div className="vt-vid-inner" style={{ transform: `scale(${scale})` }}>
+        <iframe src={src} loading="lazy" allow={VID_ALLOW} allowFullScreen title={title} />
+      </div>
+    </div>
+  );
+};
+
 const Head = ({ pill, title, sub, w = 600 }: { pill: string; title: React.ReactNode; sub?: string; w?: number }) => (
   <div style={{ textAlign: 'center', maxWidth: w, margin: '0 auto 3.5rem' }} className="rv">
     <div style={{ marginBottom: '.9rem', display: 'flex', justifyContent: 'center' }}><span className="pill pill-teal"><span className="dot" />{pill}</span></div>
@@ -283,7 +307,7 @@ export const HomeView: React.FC = () => {
           <div className="vt-g">
             {videos.map(([name, text], i) => (
               <div className={`vt rv d${i + 1}`} key={name}>
-                <div className="vt-vid"><iframe src={videoSrc(`HOME_${i + 2}`)} loading="lazy" allow={VID_ALLOW} allowFullScreen title={`${name} video`} /></div>
+                <VtVid src={videoSrc(`HOME_${i + 2}`)} title={`${name} video`} />
                 <div className="vt-body"><h3>{name}</h3><p>{text}</p></div>
               </div>
             ))}
