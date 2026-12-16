@@ -283,7 +283,7 @@ export const HomeView: React.FC = () => {
           <div className="vt-g">
             {videos.map(([name, text], i) => (
               <div className={`vt rv d${i + 1}`} key={name}>
-                <div className="vt-vid"><iframe src={videoSrc(`HOME_${i + 2}`)} loading="lazy" allow={VID_ALLOW} allowFullScreen title={`${name} video`} /></div>
+                <div className="vt-vid"><iframe src={videoSrc(`HOME_${i + 2}`)} allow={VID_ALLOW} allowFullScreen title={`${name} video`} /></div>
                 <div className="vt-body"><h3>{name}</h3><p>{text}</p></div>
               </div>
             ))}
